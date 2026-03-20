@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canva vs. Adobe Express — Competitive Comparison</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal:    #00C4CC;
+    --blue:    #2A89DA;
+    --purple:  #7D2AE7;
+    --ui-blue: #3969E7;
+    --bg:      #FFFFFF;
+    --surface: #F7F7FA;
+    --ink:     #1A1A2E;
+    --muted:   #7D8590;
+    --border:  #E8E8EE;
+    --grad: linear-gradient(90deg, #00C4CC, #2A89DA, #7D2AE7);
+    --grad-bg: linear-gradient(135deg, #f0fdff 0%, #f5f0ff 50%, #fdf0ff 100%);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-size: 26px; font-weight: 800;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; letter-spacing: -0.5px;
+  }
+
+  .nav-badge {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted); padding: 5px 12px; border-radius: 20px;
+  }
+
+  .nav-cta {
+    background: var(--purple); color: #fff;
+    font-size: 14px; font-weight: 600;
+    padding: 10px 22px; border-radius: 24px; border: none; cursor: pointer;
+    transition: opacity .2s, transform .15s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { opacity: .88; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--grad-bg);
+    padding: 80px 48px 72px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 60%, rgba(0,196,204,.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 40%, rgba(125,42,231,.10) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .hero-kicker {
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 6vw, 68px); font-weight: 800; line-height: 1.08;
+    letter-spacing: -1.5px; margin-bottom: 20px; color: var(--ink);
+  }
+
+  .grad-text {
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 auto 36px;
+    font-weight: 500; line-height: 1.6;
+  }
+
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--purple); color: #fff;
+    font-size: 15px; font-weight: 700; padding: 14px 32px;
+    border-radius: 30px; border: none; cursor: pointer;
+    transition: all .2s; text-decoration: none; display: inline-block;
+    box-shadow: 0 4px 18px rgba(125,42,231,.28);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(125,42,231,.38); }
+
+  .btn-secondary {
+    background: #fff; color: var(--ink);
+    font-size: 15px; font-weight: 600; padding: 14px 32px;
+    border-radius: 30px; border: 1.5px solid var(--border); cursor: pointer;
+    transition: all .2s; text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--purple); color: var(--purple); transform: translateY(-2px); }
+
+  /* ── STAT BAR ── */
+  .stat-bar {
+    background: var(--ink); padding: 28px 48px;
+    display: flex; justify-content: center; gap: 0; flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center; padding: 0 40px;
+    border-right: 1px solid rgba(255,255,255,.12);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-size: 30px; font-weight: 800; letter-spacing: -1px;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label { font-size: 12px; color: rgba(255,255,255,.5); font-weight: 500; margin-top: 2px; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 80px 48px; max-width: 1100px; margin: 0 auto; }
+  .section-center { text-align: center; }
+
+  .section-kicker {
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 14px;
+  }
+
+  .section h2 {
+    font-size: clamp(30px, 4vw, 44px); font-weight: 800;
+    letter-spacing: -1px; line-height: 1.1; margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px; color: var(--muted); max-width: 580px;
+    margin: 0 auto 48px; line-height: 1.6;
+  }
+
+  /* ── TABS ── */
+  .tab-nav {
+    display: flex; gap: 8px; justify-content: center;
+    margin-bottom: 40px; flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    font-size: 14px; font-weight: 600; padding: 10px 22px;
+    border-radius: 24px; border: 1.5px solid var(--border);
+    background: #fff; color: var(--muted); cursor: pointer;
+    transition: all .2s;
+  }
+  .tab-btn:hover { border-color: var(--purple); color: var(--purple); }
+  .tab-btn.active {
+    background: var(--purple); color: #fff; border-color: var(--purple);
+    box-shadow: 0 4px 14px rgba(125,42,231,.25);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeUp .3s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%; border-collapse: collapse; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 1px 0 var(--border), 0 4px 24px rgba(0,0,0,.06);
+  }
+
+  .compare-table thead tr {
+    background: var(--surface);
+  }
+
+  .compare-table th {
+    padding: 18px 24px; font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .07em; color: var(--muted);
+    text-align: left;
+  }
+
+  .compare-table th.canva-col {
+    background: linear-gradient(135deg, rgba(0,196,204,.08), rgba(125,42,231,.08));
+    color: var(--purple);
+  }
+
+  .compare-table td {
+    padding: 16px 24px; font-size: 15px; border-top: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .compare-table tr:hover td { background: rgba(125,42,231,.03); }
+
+  .compare-table .feature-name { font-weight: 600; color: var(--ink); }
+  .compare-table .feature-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .compare-table td.canva-col { background: rgba(125,42,231,.03); }
+
+  .badge-win {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #f0fdf4; color: #16a34a;
+    font-size: 13px; font-weight: 600; padding: 5px 12px;
+    border-radius: 20px; border: 1px solid #bbf7d0;
+  }
+
+  .badge-lose {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fff7ed; color: #c2410c;
+    font-size: 13px; font-weight: 600; padding: 5px 12px;
+    border-radius: 20px; border: 1px solid #fed7aa;
+  }
+
+  .badge-tie {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #f0f9ff; color: #0369a1;
+    font-size: 13px; font-weight: 600; padding: 5px 12px;
+    border-radius: 20px; border: 1px solid #bae6fd;
+  }
+
+  /* ── WIN CARDS ── */
+  .win-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px; margin-top: 16px;
+  }
+
+  .win-card {
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 20px; padding: 28px 28px 24px;
+    transition: all .25s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+
+  .win-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--grad);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s ease;
+  }
+
+  .win-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.09); border-color: rgba(125,42,231,.2); }
+  .win-card:hover::before { transform: scaleX(1); }
+
+  .win-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(0,196,204,.15), rgba(125,42,231,.15));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 16px;
+  }
+
+  .win-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+  .win-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  .win-metric {
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+    font-size: 13px; font-weight: 700;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── PRICING CARDS ── */
+  .pricing-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px;
+  }
+
+  @media (max-width: 640px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+  .pricing-card {
+    border: 1.5px solid var(--border); border-radius: 24px;
+    padding: 36px 32px; background: #fff; transition: all .2s;
+  }
+
+  .pricing-card.featured {
+    border: 2px solid transparent;
+    background: linear-gradient(#fff, #fff) padding-box,
+                var(--grad) border-box;
+    box-shadow: 0 8px 32px rgba(125,42,231,.15);
+  }
+
+  .pricing-logo {
+    font-size: 18px; font-weight: 800; margin-bottom: 6px;
+  }
+
+  .pricing-logo.canva {
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .pricing-logo.adobe { color: #FF0000; }
+
+  .pricing-plan { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 20px; }
+
+  .pricing-price {
+    font-size: 44px; font-weight: 800; letter-spacing: -2px; line-height: 1;
+    margin-bottom: 4px; color: var(--ink);
+  }
+
+  .pricing-per { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+  .pricing-features li {
+    font-size: 14px; color: var(--ink); display: flex; align-items: flex-start; gap: 10px;
+  }
+
+  .pricing-features li .check { color: #16a34a; flex-shrink: 0; margin-top: 1px; }
+  .pricing-features li .cross { color: #dc2626; flex-shrink: 0; margin-top: 1px; }
+
+  .pricing-verdict {
+    margin-top: 24px; padding: 14px 18px; border-radius: 12px;
+    font-size: 13px; font-weight: 600;
+  }
+
+  .pricing-verdict.win { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+  .pricing-verdict.lose { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+
+  /* ── PERSONA SWITCHER ── */
+  .persona-strip {
+    background: var(--surface); border-radius: 20px;
+    padding: 36px 40px; margin-top: 16px;
+  }
+
+  .persona-tabs {
+    display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap;
+  }
+
+  .persona-tab {
+    font-size: 14px; font-weight: 600; padding: 10px 20px;
+    border-radius: 22px; border: 1.5px solid var(--border);
+    background: #fff; color: var(--muted); cursor: pointer;
+    transition: all .2s;
+  }
+  .persona-tab:hover { border-color: var(--teal); color: var(--teal); }
+  .persona-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .persona-content { display: none; }
+  .persona-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; animation: fadeUp .3s ease; }
+
+  @media (max-width: 640px) { .persona-content.active { grid-template-columns: 1fr; } }
+
+  .persona-col h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--ink); }
+
+  .persona-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .persona-col ul li {
+    font-size: 14px; color: var(--muted); display: flex; align-items: flex-start; gap: 8px;
+    line-height: 1.5;
+  }
+
+  .persona-col ul li::before { content: '→'; color: var(--purple); font-weight: 700; flex-shrink: 0; }
+
+  /* ── VERDICT BANNER ── */
+  .verdict-banner {
+    margin: 0 48px 80px;
+    background: var(--ink); border-radius: 28px; padding: 60px 64px;
+    position: relative; overflow: hidden;
+  }
+
+  .verdict-banner::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--grad);
+  }
+
+  .verdict-banner::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(125,42,231,.2) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 60%, rgba(0,196,204,.12) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .verdict-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+
+  @media (max-width: 640px) { .verdict-inner { grid-template-columns: 1fr; } .verdict-banner { margin: 0 24px 60px; padding: 40px 32px; } }
+
+  .verdict-kicker { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 16px; }
+
+  .verdict-banner h2 {
+    font-size: clamp(26px, 3.5vw, 38px); font-weight: 800; letter-spacing: -1px;
+    color: #fff; line-height: 1.15; margin-bottom: 16px;
+  }
+
+  .verdict-banner p { font-size: 16px; color: rgba(255,255,255,.6); line-height: 1.65; max-width: 520px; }
+
+  .verdict-scores { display: flex; flex-direction: column; gap: 14px; min-width: 200px; }
+
+  .score-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+  .score-label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.5); white-space: nowrap; }
+
+  .score-pills { display: flex; gap: 6px; }
+
+  .score-pill {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+  }
+
+  .score-pill.win { background: var(--grad); color: #fff; }
+  .score-pill.lose { background: rgba(255,255,255,.1); color: rgba(255,255,255,.3); }
+
+  /* ── FOOTER CTA ── */
+  .footer-cta {
+    text-align: center; padding: 48px; background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-cta p { font-size: 14px; color: var(--muted); margin-top: 20px; }
+
+  /* ── PROGRESS BARS ── */
+  .progress-row { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+
+  .prog-item { display: flex; align-items: center; gap: 14px; }
+
+  .prog-label { font-size: 13px; font-weight: 600; color: var(--ink); width: 160px; flex-shrink: 0; }
+
+  .prog-bar-wrap { flex: 1; background: var(--border); border-radius: 6px; height: 8px; overflow: hidden; }
+
+  .prog-bar {
+    height: 100%; border-radius: 6px;
+    background: var(--grad);
+    transform-origin: left; animation: growBar 1s ease forwards; transform: scaleX(0);
+  }
+
+  .prog-bar.adobe { background: linear-gradient(90deg, #FF0000, #FF6B35); }
+
+  @keyframes growBar { to { transform: scaleX(1); } }
+
+  .prog-val { font-size: 13px; font-weight: 700; color: var(--ink); width: 36px; text-align: right; flex-shrink: 0; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 0 48px;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in-up {
+    opacity: 0; transform: translateY(24px);
+    animation: fadeUp .6s ease forwards;
+  }
+
+  .delay-1 { animation-delay: .1s; }
+  .delay-2 { animation-delay: .2s; }
+  .delay-3 { animation-delay: .3s; }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50%       { background-position: 100% 50%; }
+  }
+
+  .animated-grad {
+    background: linear-gradient(90deg, #00C4CC, #7D2AE7, #2A89DA, #00C4CC);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">canva</div>
+  <div class="nav-badge">Competitive Comparison · Sales Brief</div>
+  <a href="#verdict" class="nav-cta">See the verdict ↓</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-kicker fade-in-up">Head-to-Head Comparison</p>
+  <h1 class="fade-in-up delay-1">
+    <span class="animated-grad">Canva</span> vs.<br>Adobe Express
+  </h1>
+  <p class="hero-sub fade-in-up delay-2">The fastest, most intuitive design platform wins.<br>Here's exactly where — and why.</p>
+  <div class="hero-btns fade-in-up delay-3">
+    <a href="#features" class="btn-primary">Compare features</a>
+    <a href="#pricing" class="btn-secondary">See pricing</a>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-item">
+    <div class="stat-num">265M+</div>
+    <div class="stat-label">Monthly active users</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">400K+</div>
+    <div class="stat-label">Templates</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">95%</div>
+    <div class="stat-label">of Fortune 500 use Canva</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">$4B</div>
+    <div class="stat-label">Annual recurring revenue</div>
+  </div>
+</div>
+
+<!-- FEATURE COMPARISON -->
+<div id="features" class="section section-center">
+  <p class="section-kicker">Feature by feature</p>
+  <h2>Where does each platform <span class="grad-text">come out ahead?</span></h2>
+  <p class="section-sub">Toggle between categories to see how Canva and Adobe Express compare across the dimensions that matter most to your team.</p>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('overview', this)">Overview</button>
+    <button class="tab-btn" onclick="showTab('templates', this)">Templates &amp; Content</button>
+    <button class="tab-btn" onclick="showTab('ai', this)">AI &amp; Automation</button>
+    <button class="tab-btn" onclick="showTab('teams', this)">Teams &amp; Brand</button>
+  </div>
+
+  <!-- OVERVIEW TAB -->
+  <div id="tab-overview" class="tab-panel active">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="width:38%">Capability</th>
+          <th class="canva-col" style="width:31%">✦ Canva</th>
+          <th style="width:31%">Adobe Express</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="feature-name">Ease of use for non-designers</div>
+            <div class="feature-note">Learning curve for a new user</div>
+          </td>
+          <td class="canva-col"><span class="badge-win">✓ Wins — intuitive by default</span></td>
+          <td><span class="badge-lose">✗ Steeper for first-timers</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="feature-name">Template library size</div>
+            <div class="feature-note">Total available templates</div>
+          </td>
+          <td class="canva-col"><span class="badge-win">✓ Wins — 400K+</span></td>
+          <td><span class="badge-lose">✗ ~177K templates</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="feature-name">Real-time collaboration</div>
+            <div class="feature-note">Live co-editing and comments</div>
+          </td>
+          <td class="canva-col"><span class="badge-win">✓ Wins — built-in, fluid</span></td>
+          <td><span class="badge-lose">✗ Limited multi-user editing</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="feature-name">Brand Kit &amp; consistency</div>
+            <div class="feature-note">Fonts, colors, logos across assets</div>
+          </td>
+          <td class="canva-col"><span class="badge-win">✓ Wins — mature Brand Kit</span></td>
+          <td><span class="badge-lose">✗ Requires manual hex input</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="feature-name">AI image generation</div>
+            <div class="feature-note">Quality of text-to-image output</div>
+          </td>
+          <td class="canva-col"><span class="badge-tie">~ Competitive</span></td>
+          <td><span class="badge-win">✓ Wins — more sophisticated</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="feature-name">Asset library integration</div>
+            <div class="feature-note">Stock photos, video, audio</div>
+          </td>
+          <td class="canva-col"><span class="badge-tie">~ Strong built-in library</span></td>
+          <td><span class="badge-win">✓ Wins (Adobe Stock advantage)</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="feature-name">Platform &amp; pricing</div>
+            <div class="feature-note">Teams plan per seat</div>
+          </td>
+          <td class="canva-col"><span class="badge-lose">✗ $20/seat — higher</span></td>
+          <td><span class="badge-win">✓ Wins — $7.99/seat Teams</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TEMPLATES TAB -->
+  <div id="tab-templates" class="tab-panel">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="width:38%">Templates &amp; Content</th>
+          <th class="canva-col" style="width:31%">✦ Canva</th>
+          <th style="width:31%">Adobe Express</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="feature-name">Total template count</div></td>
+          <td class="canva-col"><span class="badge-win">✓ 400,000+</span></td>
+          <td><span class="badge-lose">✗ ~177,000</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Social media templates</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Every platform, every format</span></td>
+          <td><span class="badge-tie">~ Good coverage</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Video templates</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Full video editing suite</span></td>
+          <td><span class="badge-tie">~ Basic video support</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Print templates (flyers, cards)</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Extensive print library</span></td>
+          <td><span class="badge-tie">~ Limited print focus</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Template quality perception</div></td>
+          <td class="canva-col"><span class="badge-tie">~ High volume; some feel generic</span></td>
+          <td><span class="badge-win">✓ More curated, premium feel</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Magic Resize (multi-format)</div></td>
+          <td class="canva-col"><span class="badge-win">✓ One click, any dimension</span></td>
+          <td><span class="badge-lose">✗ Not available</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Presentation templates</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Best-in-class for non-designers</span></td>
+          <td><span class="badge-lose">✗ Fewer and less varied</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- AI TAB -->
+  <div id="tab-ai" class="tab-panel">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="width:38%">AI &amp; Automation</th>
+          <th class="canva-col" style="width:31%">✦ Canva</th>
+          <th style="width:31%">Adobe Express</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="feature-name">AI writing (copywriting)</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Magic Write — native, mature</span></td>
+          <td><span class="badge-tie">~ Basic AI text assist</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Background removal</div></td>
+          <td class="canva-col"><span class="badge-win">✓ One-click, instant</span></td>
+          <td><span class="badge-win">✓ Also available</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">AI image generation</div></td>
+          <td class="canva-col"><span class="badge-tie">~ Good, via Design Model</span></td>
+          <td><span class="badge-win">✓ More sophisticated output</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">AI photo editing (Magic Edit)</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Replace, expand, retouch</span></td>
+          <td><span class="badge-lose">✗ Limited equivalent</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Natural language design prompt</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Full Creative OS integration</span></td>
+          <td><span class="badge-tie">~ AI Assistant (beta, 2025)</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Brand voice AI</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Brand Voice in Magic Write</span></td>
+          <td><span class="badge-lose">✗ Not available</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">AI breadth (total tools)</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Widest suite (Magic Studio)</span></td>
+          <td><span class="badge-lose">✗ Narrower AI offering</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TEAMS TAB -->
+  <div id="tab-teams" class="tab-panel">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="width:38%">Teams &amp; Brand</th>
+          <th class="canva-col" style="width:31%">✦ Canva</th>
+          <th style="width:31%">Adobe Express</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="feature-name">Brand Kit (fonts, colors, logos)</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Centralized, automatic</span></td>
+          <td><span class="badge-lose">✗ Manual setup required</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Template locking / brand governance</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Lock elements, control edits</span></td>
+          <td><span class="badge-lose">✗ No equivalent</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Multi-team admin</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Enterprise org-wide controls</span></td>
+          <td><span class="badge-lose">✗ Limited admin hierarchy</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Approval workflows</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Built-in review &amp; approve</span></td>
+          <td><span class="badge-lose">✗ Not available</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">SSO &amp; enterprise security</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Enterprise plan (SSO, audit)</span></td>
+          <td><span class="badge-tie">~ Via Creative Cloud</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Real-time co-editing</div></td>
+          <td class="canva-col"><span class="badge-win">✓ Native, fluid</span></td>
+          <td><span class="badge-lose">✗ Not natively supported</span></td>
+        </tr>
+        <tr>
+          <td><div class="feature-name">Existing Adobe CC ecosystem</div></td>
+          <td class="canva-col"><span class="badge-lose">✗ Standalone platform</span></td>
+          <td><span class="badge-win">✓ Seamless CC + Stock integration</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WIN CARDS -->
+<div class="section">
+  <p class="section-kicker">Canva's decisive advantages</p>
+  <h2>Five reasons <span class="grad-text">Canva wins</span></h2>
+
+  <div class="win-grid">
+    <div class="win-card">
+      <div class="win-icon">⚡</div>
+      <h3>Built for non-designers</h3>
+      <p>Canva's entire product philosophy is accessibility-first. Non-designers are productive on Day 1 — no training, no ramp-up, no learning curve.</p>
+      <div class="win-metric">→ Zero-learning-curve onboarding</div>
+    </div>
+    <div class="win-card">
+      <div class="win-icon">📐</div>
+      <h3>2.3x more templates</h3>
+      <p>With 400K+ templates versus Adobe's ~177K, Canva users spend less time starting from scratch and more time creating and publishing.</p>
+      <div class="win-metric">→ 400,000+ templates across every format</div>
+    </div>
+    <div class="win-card">
+      <div class="win-icon">🔄</div>
+      <h3>Magic Resize</h3>
+      <p>One click resizes any design to any format — Instagram to LinkedIn to print in seconds. Adobe Express has no equivalent. This alone eliminates hours of weekly work.</p>
+      <div class="win-metric">→ Every format, one click</div>
+    </div>
+    <div class="win-card">
+      <div class="win-icon">🎨</div>
+      <h3>Mature Brand Kit</h3>
+      <p>Canva's Brand Kit centralizes fonts, colors, and logos automatically. Adobe Express still requires manual hex code entry and lacks template locking for governance.</p>
+      <div class="win-metric">→ On-brand, every time, for every team</div>
+    </div>
+    <div class="win-card">
+      <div class="win-icon">🤖</div>
+      <h3>Broadest AI suite</h3>
+      <p>Magic Write, Magic Edit, Magic Resize, Brand Voice, background removal, and the new Design Model — Canva's AI suite is the widest in the category.</p>
+      <div class="win-metric">→ Magic Studio: 8+ AI tools in one platform</div>
+    </div>
+    <div class="win-card">
+      <div class="win-icon">👥</div>
+      <h3>Real-time collaboration</h3>
+      <p>Built-in co-editing, comments, and approval workflows mean the whole team works in one place. Adobe Express is a solo creation tool at its core.</p>
+      <div class="win-metric">→ Live collaboration + approval workflows</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<div id="pricing" class="section">
+  <p class="section-kicker section-center">Pricing comparison</p>
+  <h2 class="section-center">Understand the <span class="grad-text">full cost picture</span></h2>
+  <p class="section-sub">Adobe Express Teams appears cheaper per seat. But the real comparison is total value — and Canva delivers significantly more for teams at scale.</p>
+
+  <div class="pricing-grid">
+    <!-- CANVA -->
+    <div class="pricing-card featured">
+      <div class="pricing-logo canva">canva</div>
+      <div class="pricing-plan">Teams Plan</div>
+      <div class="pricing-price">$20</div>
+      <div class="pricing-per">per seat / month (billed annually)</div>
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> 400K+ templates, all formats</li>
+        <li><span class="check">✓</span> Brand Kit (fonts, colors, logos)</li>
+        <li><span class="check">✓</span> Real-time collaboration</li>
+        <li><span class="check">✓</span> Magic Resize — one-click reformatting</li>
+        <li><span class="check">✓</span> Full Magic Studio AI suite</li>
+        <li><span class="check">✓</span> Approval workflows</li>
+        <li><span class="check">✓</span> Template locking &amp; brand governance</li>
+        <li><span class="check">✓</span> 1TB cloud storage per team</li>
+      </ul>
+      <div class="pricing-verdict win">✓ More features per dollar at team scale</div>
+    </div>
+
+    <!-- ADOBE -->
+    <div class="pricing-card">
+      <div class="pricing-logo adobe">Adobe Express</div>
+      <div class="pricing-plan">Teams Plan</div>
+      <div class="pricing-price">$7.99</div>
+      <div class="pricing-per">per seat / month (billed annually)</div>
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> ~177K templates</li>
+        <li><span class="check">✓</span> Adobe Stock integration</li>
+        <li><span class="check">✓</span> Adobe Creative Cloud access</li>
+        <li><span class="cross">✗</span> No real-time co-editing</li>
+        <li><span class="cross">✗</span> No Magic Resize equivalent</li>
+        <li><span class="cross">✗</span> No approval workflows</li>
+        <li><span class="cross">✗</span> No template locking / governance</li>
+        <li><span class="cross">✗</span> Narrower AI tool set</li>
+      </ul>
+      <div class="pricing-verdict lose">✗ Lower price, but significantly fewer team features</div>
+    </div>
+  </div>
+
+  <div style="margin-top:20px; padding:18px 24px; background:rgba(125,42,231,.06); border-radius:14px; border-left:3px solid var(--purple); font-size:14px; color:var(--ink);">
+    <strong>The pricing truth:</strong> Adobe Express Teams at $7.99/seat looks like a deal — until you add the tools Canva includes by default. Teams replacing Canva with Adobe Express typically need additional subscriptions (a dedicated collaboration tool, resizing software, content approval platform) to replicate parity. The actual cost difference disappears fast.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PERSONA SWITCHER -->
+<div class="section">
+  <p class="section-kicker section-center">The right message for every buyer</p>
+  <h2 class="section-center">Tailored talking points <span class="grad-text">by persona</span></h2>
+  <p class="section-sub">Select a role to see the pain points and proof points that land with each decision maker in the buying committee.</p>
+
+  <div class="persona-strip">
+    <div class="persona-tabs">
+      <button class="persona-tab active" onclick="showPersona('marketer', this)">🎯 Marketing Coordinator</button>
+      <button class="persona-tab" onclick="showPersona('owner', this)">💼 Small Business Owner</button>
+      <button class="persona-tab" onclick="showPersona('vp', this)">📊 VP Marketing / Brand</button>
+      <button class="persona-tab" onclick="showPersona('it', this)">🔒 IT / Procurement</button>
+    </div>
+
+    <!-- MARKETER -->
+    <div id="persona-marketer" class="persona-content active">
+      <div class="persona-col">
+        <h4>Their pain points</h4>
+        <ul>
+          <li>Design team is always backlogged — campaign velocity suffers</li>
+          <li>Expected to produce professional content without design skills</li>
+          <li>Resizing assets for every channel eats hours each week</li>
+          <li>Brand is inconsistent because they're recreating from memory</li>
+          <li>Too many disconnected tools to manage</li>
+        </ul>
+      </div>
+      <div class="persona-col">
+        <h4>Canva's winning proof points</h4>
+        <ul>
+          <li>400K+ templates means they never start from scratch</li>
+          <li>Magic Resize eliminates the resizing tax — one click, every format</li>
+          <li>Brand Kit means every design is automatically on-brand</li>
+          <li>Magic Studio writes the copy, edits the photo, and resizes it</li>
+          <li>Adobe Express has none of these — it's a creation tool, not a workflow tool</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- OWNER -->
+    <div id="persona-owner" class="persona-content">
+      <div class="persona-col">
+        <h4>Their pain points</h4>
+        <ul>
+          <li>Can't afford a designer but needs to look like they have one</li>
+          <li>Design is a distraction from running the business</li>
+          <li>Brand is inconsistent because they're doing it all alone</li>
+          <li>Needs one tool that does everything — no time to manage many</li>
+          <li>Adobe's ecosystem feels like it's built for agencies, not them</li>
+        </ul>
+      </div>
+      <div class="persona-col">
+        <h4>Canva's winning proof points</h4>
+        <ul>
+          <li>Brand Kit makes every design automatically look like a real brand</li>
+          <li>AI does the creative heavy lifting — Magic Write, Magic Edit</li>
+          <li>One platform replaces 3–4 tools they're currently cobbling together</li>
+          <li>Canva Pro is less than one hour of a freelance designer's time, per month</li>
+          <li>Adobe Express Teams costs less but is missing the features small businesses need</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- VP -->
+    <div id="persona-vp" class="persona-content">
+      <div class="persona-col">
+        <h4>Their pain points</h4>
+        <ul>
+          <li>Brand goes off-script — sales, HR, regional teams all creating rogue assets</li>
+          <li>Creative team is a bottleneck for content they shouldn't have to touch</li>
+          <li>Agency spend is too high for the volume of content they need</li>
+          <li>No visibility into what's being created across the org</li>
+          <li>Adobe Express works for individuals — not for a distributed marketing org</li>
+        </ul>
+      </div>
+      <div class="persona-col">
+        <h4>Canva's winning proof points</h4>
+        <ul>
+          <li>Template locking means teams can create, but can't break the brand</li>
+          <li>Approval workflows stop off-brand content before it ships</li>
+          <li>Multi-team admin gives org-wide visibility and tiered permissions</li>
+          <li>95% of Fortune 500 already have Canva users — expansion, not new risk</li>
+          <li>Adobe Express has no governance layer — it's not built for scale</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- IT -->
+    <div id="persona-it" class="persona-content">
+      <div class="persona-col">
+        <h4>Their pain points</h4>
+        <ul>
+          <li>200 individual Canva Pro subscriptions showing up on expense reports</li>
+          <li>No single sign-on, no audit trail, no compliance visibility</li>
+          <li>Wants vendor consolidation — fewer tools, one contract</li>
+          <li>Data security and IP ownership concerns with AI-generated content</li>
+          <li>Adobe CC is already in the stack — Express seems like the "safe" default</li>
+        </ul>
+      </div>
+      <div class="persona-col">
+        <h4>Canva's winning proof points</h4>
+        <ul>
+          <li>Enterprise plan includes SSO, audit logs, and data governance controls</li>
+          <li>Consolidating individual subscriptions into Enterprise saves budget immediately</li>
+          <li>Canva Enterprise is built to pass InfoSec review — Adobe Express Teams is not</li>
+          <li>Single platform replaces multiple shadow IT tools already in use</li>
+          <li>The audit is the deal trigger — when IT finds 200 subs, route to Canva Sales</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VERDICT BANNER -->
+<div id="verdict" class="verdict-banner">
+  <div class="verdict-inner">
+    <div>
+      <div class="verdict-kicker">The bottom line</div>
+      <h2>Canva wins the product fight.<br>Adobe wins on price — for now.</h2>
+      <p>Adobe Express Teams is cheaper per seat, and Adobe Stock is a real advantage for existing Creative Cloud customers. But for non-designer teams who need speed, brand consistency, collaboration, and a workflow — not just a design tool — Canva isn't comparable. It's categorically different. The battleground is mid-market marketing teams who want both speed and polish. Canva wins that room every time.</p>
+    </div>
+    <div class="verdict-scores">
+      <div class="score-row">
+        <span class="score-label">Ease of use</span>
+        <div class="score-pills">
+          <div class="score-pill win">C</div>
+          <div class="score-pill lose">A</div>
+        </div>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Templates</span>
+        <div class="score-pills">
+          <div class="score-pill win">C</div>
+          <div class="score-pill lose">A</div>
+        </div>
+      </div>
+      <div class="score-row">
+        <span class="score-label">AI suite</span>
+        <div class="score-pills">
+          <div class="score-pill win">C</div>
+          <div class="score-pill lose">A</div>
+        </div>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Collaboration</span>
+        <div class="score-pills">
+          <div class="score-pill win">C</div>
+          <div class="score-pill lose">A</div>
+        </div>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Brand governance</span>
+        <div class="score-pills">
+          <div class="score-pill win">C</div>
+          <div class="score-pill lose">A</div>
+        </div>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Pricing</span>
+        <div class="score-pills">
+          <div class="score-pill lose">C</div>
+          <div class="score-pill win">A</div>
+        </div>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Asset library</span>
+        <div class="score-pills">
+          <div class="score-pill lose">C</div>
+          <div class="score-pill win">A</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <div style="font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:14px;">Ready to see it in action?</div>
+  <h2 style="font-size:32px; font-weight:800; letter-spacing:-1px; margin-bottom:20px;">
+    Start designing with <span class="grad-text">Canva today.</span>
+  </h2>
+  <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+    <a href="#" class="btn-primary">Start for free</a>
+    <a href="#" class="btn-secondary">Talk to sales</a>
+  </div>
+  <p>No credit card required &nbsp;·&nbsp; Free plan available &nbsp;·&nbsp; Used by 95% of Fortune 500</p>
+</div>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function showPersona(id, btn) {
+    document.querySelectorAll('.persona-content').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.persona-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('persona-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Animate stats on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.prog-bar').forEach(bar => {
+          bar.style.animation = 'none';
+          bar.offsetHeight;
+          bar.style.animation = 'growBar 1s ease forwards';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.progress-row').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
